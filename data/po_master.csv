@@ -1,0 +1,9 @@
+po_number,vendor_id,vendor_name,line_no,description,qty_ordered,uom,unit_price,line_total,currency,qty_received,qty_invoiced_to_date,amount_invoiced_to_date,tax_rate_pct,po_status,buyer_email
+PO-2026-0041,V-0118,Northline Logistics Pvt Ltd,1,LTL freight Pune to Nashik,12,TRIP,4150.00,49800.00,INR,12,0,0.00,18.0,open,rmenon@example.com
+PO-2026-0041,V-0118,Northline Logistics Pvt Ltd,2,Warehouse handling labour,40,HR,350.00,14000.00,INR,40,0,0.00,18.0,open,rmenon@example.com
+PO-2026-0041,V-0118,Northline Logistics Pvt Ltd,3,Fuel surcharge,1,LOT,6200.00,6200.00,INR,1,0,0.00,18.0,open,rmenon@example.com
+PO-2026-0047,V-0231,Vertex Office Supply LLP,1,A4 copier paper 80gsm,200,REAM,285.00,57000.00,INR,200,0,0.00,18.0,open,skulkarni@example.com
+PO-2026-0052,V-0412,Qadri Technical Services,1,AMC server maintenance Q1,1,LOT,48000.00,48000.00,INR,1,0,0.00,18.0,open,rmenon@example.com
+PO-2026-0058,V-0344,Harbour Freight Co,1,Container drayage JNPT to Bhiwandi,6,TRIP,8750.00,52500.00,INR,6,0,0.00,18.0,open,dsouza@example.com
+PO-2026-0058,V-0344,Harbour Freight Co,2,Dock handling charges,6,TRIP,1200.00,7200.00,INR,6,0,0.00,18.0,open,dsouza@example.com
+PO-2026-0061,V-0344,Harbour Freight Co,1,Container drayage JNPT to Panvel,4,TRIP,8750.00,35000.00,INR,4,0,0.00,18.0,open,dsouza@example.com

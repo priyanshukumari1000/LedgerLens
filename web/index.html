@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens — invoice to decision</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">LedgerLens<span>invoice → decision</span></div>
+  <div class="nav">
+    <span class="badge-backend" id="backend">…</span>
+    <a href="/" class="on">Live run</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/rules">Rules</a>
+  </div>
+</div>
+
+<div class="wrap split">
+
+  <div class="sticky">
+    <div class="card card-pad">
+      <h2 class="sec">Run an invoice</h2>
+      <div class="drop" id="drop">
+        <strong>Drop a PDF here</strong>
+        or click to choose a file
+      </div>
+      <input type="file" id="file" accept="application/pdf" hidden>
+
+      <h2 class="sec" style="margin-top:18px">Prepared samples</h2>
+      <div class="samples" id="samples"></div>
+
+      <p style="font-size:11.5px;color:var(--faint);margin:14px 0 0;line-height:1.5">
+        Anything dropped into the <code>inbox/</code> folder is picked up within
+        five seconds — that stands in for an email connector.
+      </p>
+    </div>
+  </div>
+
+  <div>
+    <div class="card card-pad" id="runhead-card" style="display:none">
+      <div class="runhead">
+        <span class="rid" id="rid"></span>
+        <span class="meta" id="rfile"></span>
+        <span class="meta" style="margin-left:auto" id="relapsed"></span>
+        <span class="meta" id="rprog"></span>
+      </div>
+      <div class="rail" id="rail"></div>
+    </div>
+
+    <div class="stages" id="stages"></div>
+    <div id="verdict"></div>
+
+    <div class="empty" id="empty">
+      Pick a sample on the left, or drop an invoice PDF, and the nine stages
+      will appear here as they execute.
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/run.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+storage/
+inbox/*.pdf
+.DS_Store

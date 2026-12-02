@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens — dashboard</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">LedgerLens<span>run history</span></div>
+  <div class="nav">
+    <span class="badge-backend" id="backend">…</span>
+    <a href="/">Live run</a>
+    <a href="/dashboard" class="on">Dashboard</a>
+    <a href="/rules">Rules</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="filters">
+    <input id="q" placeholder="Search invoice number, vendor or file">
+    <select id="fdecision">
+      <option value="">All decisions</option>
+      <option value="auto_approve">Auto-approve</option>
+      <option value="approve_with_note">Approve with note</option>
+      <option value="hold_for_review">Hold for review</option>
+      <option value="reject">Reject</option>
+    </select>
+    <button class="btn" id="clear">Clear</button>
+    <span style="margin-left:auto;color:var(--faint);font-size:12.5px" id="count"></span>
+    <button class="btn" id="reset">Reset demo data</button>
+  </div>
+
+  <div class="card" style="overflow-x:auto">
+    <table class="t" id="tbl">
+      <thead><tr>
+        <th>Run</th><th>Received</th><th>File</th><th>Vendor</th>
+        <th>Invoice no.</th><th class="num">Amount</th><th>PO</th>
+        <th>Rules</th><th>Decision</th><th>Conf.</th><th class="num">Time</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none">
+      No runs yet. Go to the live run view and fire a sample.
+    </div>
+  </div>
+
+  <h2 class="sec" style="margin:24px 0 10px">Purchase order master — live state</h2>
+  <div class="card" style="overflow-x:auto">
+    <table class="t">
+      <thead><tr><th>PO</th><th>Vendor</th><th class="num">Line</th><th>Description</th>
+        <th class="num">Ordered</th><th class="num">Received</th>
+        <th class="num">Invoiced to date</th><th class="num">Unit price</th>
+        <th class="num">Remaining value</th><th>Status</th></tr></thead>
+      <tbody id="pos"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

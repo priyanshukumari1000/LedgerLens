@@ -1,0 +1,12 @@
+{
+  "global_tolerance_pct": 2.0,
+  "absolute_tolerance_floor": 500.0,
+  "auto_approve_ceiling": 100000.0,
+  "extraction_confidence_threshold": 0.70,
+  "match_confidence_threshold": 0.80,
+  "vendor_fuzzy_threshold": 92,
+  "line_fuzzy_threshold": 80,
+  "ocr_confidence_floor": 70.0,
+  "near_duplicate_amount_pct": 0.5,
+  "near_duplicate_date_days": 7
+}

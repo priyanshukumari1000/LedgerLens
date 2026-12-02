@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LedgerLens — rules</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">LedgerLens<span>decision policy</span></div>
+  <div class="nav">
+    <span class="badge-backend" id="backend">…</span>
+    <a href="/">Live run</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/rules" class="on">Rules</a>
+  </div>
+</div>
+
+<div class="wrap" style="max-width:920px">
+  <div class="card card-pad">
+    <h2 class="sec">Thresholds</h2>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 16px">
+      These are data, not code. Saving writes <code>config/rules.json</code> and the
+      next run picks it up — change the tolerance, re-run the over-tolerance
+      invoice, and watch the verdict flip.
+    </p>
+    <div class="ruleform" id="form"></div>
+    <div class="actions">
+      <button class="btn primary" id="save">Save</button>
+      <button class="btn" id="revert">Revert</button>
+    </div>
+  </div>
+
+  <div class="card card-pad" style="margin-top:18px">
+    <h2 class="sec">The seven rules</h2>
+    <table class="t">
+      <thead><tr><th>Code</th><th>Rule</th><th>What it compares</th></tr></thead>
+      <tbody>
+        <tr><td>R1</td><td>Mandatory fields present</td><td>Invoice number, date, total and vendor identity are all present and verified against the document text</td></tr>
+        <tr><td>R2</td><td>Vendor approved</td><td>Resolved vendor exists in the registry and is flagged approved</td></tr>
+        <tr><td>R3</td><td>Purchase order found and open</td><td>A PO matched by reference, balance or line content, and its status is open</td></tr>
+        <tr><td>R4</td><td>Amount within tolerance</td><td>Invoice value, tax-exclusive, against the <em>remaining uninvoiced balance</em> on the matched PO lines — not the PO header</td></tr>
+        <tr><td>R5</td><td>Quantity within goods received</td><td>Cumulative invoiced quantity per line against the quantity receipted</td></tr>
+        <tr><td>R6</td><td>Not a duplicate</td><td>Three tiers: file hash, vendor + invoice number, then a fuzzy amount-and-date signature</td></tr>
+        <tr><td>R7</td><td>Arithmetic internally consistent</td><td>Line totals sum to the subtotal; subtotal plus tax equals the total</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-pad" style="margin-top:18px">
+    <h2 class="sec">Decision table — first match wins</h2>
+    <table class="t">
+      <thead><tr><th>Condition</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>R2 or R6 failed</td><td><span class="vchip reject">Reject</span></td></tr>
+        <tr><td>Any other rule failed</td><td><span class="vchip hold_for_review">Hold for review</span></td></tr>
+        <tr><td>Extraction or match confidence below threshold</td><td><span class="vchip hold_for_review">Hold for review</span></td></tr>
+        <tr><td>Any rule raised a warning</td><td><span class="vchip approve_with_note">Approve with note</span></td></tr>
+        <tr><td>All passed, but the total exceeds the auto-approve ceiling</td><td><span class="vchip approve_with_note">Approve with note</span></td></tr>
+        <tr><td>All passed and both confidences above threshold</td><td><span class="vchip auto_approve">Auto-approve</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/static/rules.js"></script>
+</body>
+</html>

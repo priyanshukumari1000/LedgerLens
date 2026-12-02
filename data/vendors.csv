@@ -1,0 +1,6 @@
+vendor_id,legal_name,aliases,tax_id,is_approved,payment_terms,tolerance_pct_override,default_currency,buyer_email
+V-0118,Northline Logistics Pvt Ltd,Northline Logistics|Northline,27AABCN1234M1Z5,true,NET30,,INR,rmenon@example.com
+V-0231,Vertex Office Supply LLP,Vertex Office|Vertex Supplies|Vertex,29AACCV5678P1Z2,true,NET45,5.0,INR,skulkarni@example.com
+V-0344,Harbour Freight Co,Harbour Freight|HF Co,24AADCH9012Q1Z8,true,NET30,,INR,dsouza@example.com
+V-0412,Qadri Technical Services,Qadri Tech|QTS,07AAECQ3456R1Z1,true,NET30,,INR,rmenon@example.com
+V-0588,Trident Facility Management,Trident FM,33AAFCT7788K1Z4,false,NET30,,INR,skulkarni@example.com
