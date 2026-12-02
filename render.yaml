@@ -1,16 +1,14 @@
-# One-click deploy to Render: New > Blueprint, point it at this repository.
+
+# Free deployment of LedgerLens on Render
+
 services:
   - type: web
     name: ledgerlens
     runtime: docker
-    plan: starter          # the free plan works, but sleeps after inactivity
+    plan: free
     healthCheckPath: /api/stats
     envVars:
       - key: STORAGE_DIR
         value: /data
       - key: EXTRACTION_BACKEND
-        value: heuristic   # set ANTHROPIC_API_KEY and remove this to use Claude
-    disk:
-      name: ledgerlens-data
-      mountPath: /data
-      sizeGB: 1
+        value: heuristic
